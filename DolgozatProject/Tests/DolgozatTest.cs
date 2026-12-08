@@ -25,7 +25,99 @@ namespace DolgozatProject.Tests
         [Test]
         public void UjPontHibas()
         {
-            Assert.That(() => dolgozat.PontFelvesz(1000), Throws.TypeOf<ArgumentException>);
+            Assert.That(() => dolgozat.PontFelvesz(1000), Throws.ArgumentException);
+        }
+
+        [Test]
+        public void UjPontHibas2()
+        {
+            Assert.That(() => dolgozat.PontFelvesz(-2), Throws.ArgumentException);
+        }
+
+        [Test]
+        public void MindenkiMegirta()
+        {
+            dolgozat.PontFelvesz(1);
+            dolgozat.PontFelvesz(2);
+            Assert.That(() => dolgozat.MindenkiMegirta(), Is.EqualTo(true));
+        }
+
+        [Test]
+        public void MindenkiMegirtaDeIgazabolNem()
+        {
+            dolgozat.PontFelvesz(-1);
+            Assert.That(() => dolgozat.MindenkiMegirta(), Is.EqualTo(false));
+        }
+
+        [Test]
+        public void MindenkiMegirtaHibas()
+        {
+            Assert.That(() => dolgozat.MindenkiMegirta(), Throws.ArgumentException);
+        }
+
+        [Test]
+        public void BukasJo()
+        {
+            dolgozat.PontFelvesz(11);
+            dolgozat.PontFelvesz(49);
+            dolgozat.PontFelvesz(70);
+            Assert.That(() => dolgozat.Bukas(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void BukasRossz()
+        {
+            dolgozat.PontFelvesz(12);
+            Assert.That(() => dolgozat.Bukas(), Is.Not.EqualTo(2));
+
+        }
+
+        [Test]
+        public void Elegseges()
+        {
+            dolgozat.PontFelvesz(40);
+            dolgozat.PontFelvesz(50);
+            dolgozat.PontFelvesz(80);
+            Assert.That(() => dolgozat.Elegseges(), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ElegsegesHibas()
+        {
+            dolgozat.PontFelvesz(0);
+            dolgozat.PontFelvesz(70);
+            Assert.That(() => dolgozat.Elegseges(), Is.Not.EqualTo(2));
+        }
+
+        [Test]
+        public void Kozepes()
+        {
+            dolgozat.PontFelvesz(65);
+            dolgozat.PontFelvesz(23);
+            Assert.That(() => dolgozat.Kozepes(), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void KozepesHibas()
+        {
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(100);
+            Assert.That(() => dolgozat.Kozepes(), Is.Not.EqualTo(2));
+        }
+
+        public void Jo()
+        {
+            dolgozat.PontFelvesz(80);
+            dolgozat.PontFelvesz(76);
+            Assert.That(() => dolgozat.Jo(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void JoHibas()
+        {
+            dolgozat.PontFelvesz(80);
+            dolgozat.PontFelvesz(76);
+            Assert.That(() => dolgozat.Jo(), Is.Not.EqualTo(1));
         }
     }
 }
