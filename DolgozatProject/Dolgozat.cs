@@ -112,7 +112,73 @@
             return jeles;
         }
 
+        public bool Gyanus(int kivalok)
+        {
 
+            if (kivalok < 0)
+            {
+                throw new ArgumentException("nem lehet negatív szám!!!");
+            }
+            else
+            {
+                int jelesOszt = 0;
+                int jeleskivalo = 0;
+                foreach (var item in Pontok)
+                {
+                    if (item >= 81)
+                    {
+                        jelesOszt++;
+                    }
+                }
+                
+                foreach (var item in Pontok)
+                {
+                    if (item == 100)
+                    {
+                        jeleskivalo++;
+                    }
+                }
+
+                if (kivalok != jeleskivalo)
+                {
+                    throw new ArgumentException("Annyi kiváló dolgoza számot adj meg amennyi létezik!!!");
+                }
+
+                if (kivalok < jelesOszt)
+                {
+                    return true;
+                }
+                else if (kivalok == jelesOszt)
+                {
+                    return false;
+                }
+            }
+            throw new ArgumentException("Add meg jól az adatokat!!!");
+        }
+
+        public bool Ervenytelen()
+        {
+            int osszDoga = 0;
+            int nemIrt = 0;
+            foreach(var item in Pontok)
+            {
+                osszDoga++;
+                if (item == -1)
+                {
+                    nemIrt++;
+                }
+            }
+            if(osszDoga-nemIrt <= nemIrt)
+            {
+                ervenytelen = true;
+                return ervenytelen;
+            }
+            else
+            {
+                ervenytelen = false;
+                return ervenytelen;
+            }
+        }
     }
 
 
